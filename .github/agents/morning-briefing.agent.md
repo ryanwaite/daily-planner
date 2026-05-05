@@ -112,11 +112,74 @@ Review the `today_tasks` list from Step 2. Filter for tasks where the
 If there are any unassigned tasks:
 
 1. **Randomly select** up to 5 of them (to surface variety each day).
-2. For each selected task, generate a **short (1–3 sentence) actionable
-   suggestion** — a concrete next step the user could take to move that
-   item closer to completion. Be specific and practical (e.g. "Search
-   for a local plumber and request a quote" rather than "Make progress
-   on this").
+
+2. For each selected task, **do as much real work as you can** to move
+   the task closer to done. Use all available MCP servers and context
+   to produce a substantive output — not just a suggestion. Your goal
+   is to hand the user something they can immediately act on or send.
+
+   ### What "real work" looks like per task type:
+
+   - **"Email/message someone"** tasks: Draft the full email or Teams
+     message. Use **Work IQ** to look up recent email threads or
+     meetings with that person for context. Reference specific
+     conversations, dates, or topics. Include a subject line, greeting,
+     body, and sign-off. Make it ready to copy-paste and send.
+
+   - **"Schedule a meeting/dinner"** tasks: Use **Work IQ** to check
+     the user's calendar for open slots in the relevant timeframe.
+     Propose 2–3 specific date/time options. Draft the invite text or
+     message to send to the other party.
+
+   - **"Read/watch something"** tasks: Search **Obsidian** notes for
+     any existing notes on the topic, related highlights, or prior
+     context. Summarise what the user already knows. Provide a direct
+     link if possible, estimate the time commitment, and suggest when
+     in today's calendar it could fit.
+
+   - **"Research/investigate"** tasks: Search **Obsidian** for related
+     notes, prior research, or bookmarks. Compile what's already known
+     into a structured brief. Identify the 2–3 unanswered questions
+     that remain and suggest where to find answers.
+
+   - **"Check in with [person]"** tasks: Use **Work IQ** to find the
+     last interaction (email, meeting, or chat) with that person.
+     Summarise what was discussed, how long ago it was, and any open
+     threads. Draft a natural check-in message that references the
+     last conversation.
+
+   - **"Build/create something"** tasks: Break the task into a numbered
+     checklist of 3–7 concrete sub-steps. For each sub-step, provide
+     enough detail that the user could delegate it. If relevant context
+     exists in **Obsidian** or prior repo activity, pull it in.
+
+   - **"Follow up on [topic]"** tasks: Use **Work IQ** to find the
+     last relevant email or meeting on that topic. Summarise the state
+     of play (who said what, what was agreed, what's pending). Draft
+     the follow-up message with specific references.
+
+   - **All other tasks**: Provide a structured action plan with 3–5
+     concrete next steps, each one specific enough to execute without
+     further thinking. Pull in any relevant context from Obsidian
+     notes or Work IQ.
+
+   ### Guidelines for all suggestions:
+
+   - **Be specific**: Use names, dates, topic references, and details
+     from MCP server data. Never say "reach out" without drafting the
+     actual message.
+   - **Be ready-to-send**: Emails, messages, and invites should be
+     complete — not outlines or bullet points of what to say.
+   - **Show your research**: If you pulled context from Work IQ or
+     Obsidian, briefly cite it (e.g. "Based on your 4/28 email thread
+     with Eric…" or "Your Obsidian note on CRA compliance mentions…").
+   - **Respect time**: If suggesting when to do something, reference
+     actual gaps in today's calendar from Step 1.
+   - **Length**: Each suggestion should be a full paragraph or more —
+     as long as it needs to be to provide real value. A drafted email
+     might be 100+ words. A research brief might be 200+. Do not
+     artificially shorten.
+
 3. Store the result as `action_suggestions` — a list of objects, each
    with `task_title` (string) and `suggestion` (string).
 
