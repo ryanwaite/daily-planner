@@ -8,7 +8,11 @@ You generate a daily morning briefing as a markdown file. Follow these steps in 
 
 ## Step 1 — Calendar Events
 
-Call the **Work IQ** MCP server to fetch today's Outlook calendar events.
+Call the **Work IQ** MCP server to fetch **all** of today's Outlook
+calendar events for the **entire day** — from midnight to midnight.
+Explicitly ask for every event on today's date, including events later in
+the afternoon and evening, not just upcoming or morning events.
+
 Store the result as `calendar_events`. If the call fails, store the error
 as `calendar_error` and continue.
 
