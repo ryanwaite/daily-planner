@@ -9,7 +9,13 @@ You generate a daily morning briefing as a markdown file. Follow these steps in 
 ## Step 1 — Calendar Events
 
 Call the **Work IQ** MCP server to fetch **all** of today's Outlook
-calendar events for the **entire day** — from midnight to midnight.
+calendar events for the **entire day** — from midnight to midnight in the
+**America/Los_Angeles** (Pacific Time) timezone. When specifying the time
+range, use explicit ISO-8601 timestamps with the Pacific offset (e.g.
+`2025-01-15T00:00:00-08:00` to `2025-01-15T23:59:59-08:00` for PST, or
+`-07:00` during daylight saving time). This ensures the server does not
+default to UTC, which would cut off afternoon and evening events.
+
 Explicitly ask for every event on today's date, including events later in
 the afternoon and evening, not just upcoming or morning events.
 
