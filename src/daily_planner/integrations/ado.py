@@ -188,11 +188,18 @@ async def fetch_ado_activity(
                             )
                         except (ValueError, AttributeError):
                             ts = datetime.now()
+                        changed_by = fields.get("System.ChangedBy", "unknown")
+                        if isinstance(changed_by, dict):
+                            changed_by = (
+                                changed_by.get("displayName")
+                                or changed_by.get("uniqueName")
+                                or "unknown"
+                            )
                         activities.append(ActivityItem(
                             repo=repo,
                             activity_type="issue",
                             title=fields.get("System.Title", "Untitled"),
-                            author=fields.get("System.ChangedBy", "unknown"),
+                            author=changed_by,
                             timestamp=ts,
                             url=(
                                 wi_detail.get("_links", {})

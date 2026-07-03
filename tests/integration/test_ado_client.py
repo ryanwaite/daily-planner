@@ -98,3 +98,46 @@ class TestADOClient:
         activities, _ = await fetch_ado_activity(ado_repo, date(2026, 3, 12), token="test-token")
         assert len(activities) == 1
         assert activities[0].activity_type == "pr"
+
+    @respx.mock
+    @pytest.mark.asyncio
+    async def test_fetches_work_items_with_identity_changedby(self, ado_repo):
+        """System.ChangedBy is an ADO identity object (dict), not a string.
+
+        Regression: passing the raw dict to ActivityItem.author raised
+        AttributeError ('dict' object has no attribute 'strip'). The client
+        must extract displayName.
+        """
+        base = "https://dev.azure.com/myorg/myproject/_apis"
+        respx.get(f"{base}/git/repositories/backend/commits").mock(
+            return_value=httpx.Response(200, json={"value": []})
+        )
+        respx.get(f"{base}/git/repositories/backend/pullrequests").mock(
+            return_value=httpx.Response(200, json={"value": []})
+        )
+        respx.post(f"{base}/wit/wiql").mock(
+            return_value=httpx.Response(200, json={"workItems": [{"id": 4053}]})
+        )
+        respx.get(f"https://dev.azure.com/myorg/myproject/_apis/wit/workitems").mock(
+            return_value=httpx.Response(200, json={
+                "value": [
+                    {
+                        "id": 4053,
+                        "fields": {
+                            "System.Title": "Fix crash on startup",
+                            "System.ChangedBy": {
+                                "displayName": "Mario Hewardt",
+                                "uniqueName": "marioh@microsoft.com",
+                            },
+                            "System.ChangedDate": "2026-03-12T09:00:00Z",
+                        },
+                        "_links": {"html": {"href": "https://dev.azure.com/myorg/wi/4053"}},
+                    }
+                ]
+            })
+        )
+
+        activities, _ = await fetch_ado_activity(ado_repo, date(2026, 3, 12), token="test-token")
+        assert len(activities) == 1
+        assert activities[0].activity_type == "issue"
+        assert activities[0].author == "Mario Hewardt"

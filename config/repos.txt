@@ -18,3 +18,25 @@ github:drasi-project/drasi-server
 github:drasi-project/drasi-core
 github:drasi-project/drasi-platform
 github:drasi-project/design-documents
+github:microsoft/ZoomitForMac
+
+# Sysinternals (Azure DevOps — org: sysinternals, project: Tools)
+# Curated flagship tools. Full project has 87 active repos.
+ado:sysinternals/Tools/Procmon
+ado:sysinternals/Tools/ProcExp
+ado:sysinternals/Tools/ProcDump
+ado:sysinternals/Tools/Autoruns
+ado:sysinternals/Tools/Sysmon
+ado:sysinternals/Tools/PSTools
+ado:sysinternals/Tools/Handle
+ado:sysinternals/Tools/Tcpview
+ado:sysinternals/Tools/ZoomIt
+ado:sysinternals/Tools/BgInfo
+ado:sysinternals/Tools/VMMap
+ado:sysinternals/Tools/RamMap
+ado:sysinternals/Tools/accesschk
+ado:sysinternals/Tools/sigcheck
+ado:sysinternals/Tools/strings
+ado:sysinternals/Tools/Disk2vhd
+ado:sysinternals/Tools/ADExplorer
+ado:sysinternals/Tools/DbgView
